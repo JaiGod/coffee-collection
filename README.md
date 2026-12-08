@@ -6,6 +6,14 @@ Nine coffees modeled in Blender 5.3 with real espresso, steamed milk and foam la
 
 ![3D lineup](renders/3d_lineup.jpg)
 
+## Play the game: Dial In
+
+**[Play Dial In in your browser](https://jaigod.github.io/dial-in/)** · [source](https://github.com/JaiGod/dial-in)
+
+A bean-to-cup coffee game made in Godot 4 to go with this collection. Sort green beans, roast them along a target curve, dial in an espresso and pour latte art, then get a cupping score.
+
+[![Dial In title screen](renders/game_dial_in.png)](https://jaigod.github.io/dial-in/)
+
 ## What is in here
 
 | Folder | Contents |
