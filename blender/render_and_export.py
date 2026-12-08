@@ -19,11 +19,11 @@ try:
     if "render" in sys.argv:
         S2.render.filepath = os.path.join(base, "renders", "2d_coffee_guide.png")
         bpy.ops.render.render(write_still=True, scene=S2.name); log("rendered 2d")
-        for cam, fn, smp in (("Cam_Lineup", "3d_lineup.png", 128), ("Cam_Hero", "3d_hero.png", 160), ("Cam_Top", "3d_flatlay.png", 96)):
-            S3.camera = bpy.data.objects[cam]; S3.cycles.samples = smp
+        for cam, fn, smp, ex in (("Cam_Lineup", "3d_lineup.png", 128, 0.0), ("Cam_Hero", "3d_hero.png", 160, -0.45), ("Cam_Top", "3d_flatlay.png", 96, -0.1)):
+            S3.camera = bpy.data.objects[cam]; S3.cycles.samples = smp; S3.view_settings.exposure = ex
             S3.render.filepath = os.path.join(base, "renders", fn)
             bpy.ops.render.render(write_still=True, scene=S3.name); log("rendered " + fn)
-        S3.camera = bpy.data.objects["Cam_Lineup"]
+        S3.camera = bpy.data.objects["Cam_Lineup"]; S3.view_settings.exposure = 0
     if "export" in sys.argv:
         vl = bpy.context.view_layer
         def tree(o):
