@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Coffee Collection | 3D coffee guide by Jaineil Rana</title>
+<meta name="description" content="Nine coffees modeled in Blender: a 2D layer guide, cinematic 3D renders and an interactive 3D viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg:#140c08;--bg2:#1e130c;--card:#2a1b12;--line:#4a3323;--cream:#f3e6d0;--muted:#c7b199;--gold:#d9a25c;--accent:#b8733a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;font-weight:600}
+a{color:var(--gold)}
+img{max-width:100%;display:block}
+#beans{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:linear-gradient(#140c08ee,#140c0800)}
+nav .brand{font-family:Fraunces,serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em;color:var(--cream);text-decoration:none}
+nav ul{display:flex;gap:clamp(12px,2.5vw,30px);list-style:none;padding:0}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
+nav ul a:hover{color:var(--gold)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 clamp(18px,6vw,90px) clamp(70px,12vh,130px);background:#0c0705 url(renders/3d_hero.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140c08e6 0%,#140c0899 38%,#140c0822 70%),linear-gradient(0deg,#140c08 0%,#140c0800 30%)}
+.hero .copy{position:relative;z-index:2;max-width:620px}
+.eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:800;margin:.25em 0 .2em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{font:600 .95rem Inter,sans-serif;padding:13px 22px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1b100a;cursor:pointer;text-decoration:none;transition:.25s}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #0008}
+.steam{position:absolute;z-index:1;bottom:42%;right:22%;width:160px;height:300px;pointer-events:none}
+.steam i{position:absolute;bottom:0;left:50%;width:46px;height:160px;border-radius:50%;background:radial-gradient(#fff5,#fff0 70%);filter:blur(14px);animation:rise 6s ease-in infinite;opacity:0}
+.steam i:nth-child(2){left:28%;animation-delay:2s}.steam i:nth-child(3){left:66%;animation-delay:4s}
+@keyframes rise{0%{transform:translateY(40px) scaleX(1);opacity:0}25%{opacity:.75}100%{transform:translateY(-230px) translateX(26px) scaleX(2.3);opacity:0}}
+section{position:relative;z-index:1;padding:clamp(60px,10vh,120px) clamp(18px,6vw,90px)}
+.head{max-width:680px;margin-bottom:38px}
+.head h2{font-size:clamp(2rem,4.5vw,3.3rem);margin:.2em 0 .3em}
+.head p{color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,var(--card),#1c120b);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:flex-end;transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 40px #0009}
+.cup{flex:0 0 74px;height:104px;display:flex;flex-direction:column-reverse;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);border-radius:0 0 12px 12px;background:#ffffff14;padding-top:10px;overflow:hidden}
+.cup span{display:block;width:100%}
+.card h3{font-size:1.35rem}
+.card .ratio{color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.card p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.72rem;color:var(--muted)}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.viewer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:stretch}
+model-viewer{width:100%;height:min(68vh,580px);background:radial-gradient(circle at 50% 35%,#4a2f1d,#170e09 72%);border-radius:22px;border:1px solid var(--line);--poster-color:transparent}
+.picker{display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .86rem Inter,sans-serif;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1b100a;font-weight:600}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;flex:1}
+.info h3{font-size:1.8rem;margin-bottom:6px}
+.info p{color:var(--muted);font-size:.95rem}
+.frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px #000a}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.gallery figure{margin:0}.gallery figcaption{color:var(--muted);font-size:.85rem;margin-top:8px}
+.band{background:var(--bg2);border-block:1px solid #2c1d13}
+.player{position:fixed;z-index:30;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;background:#24160eee;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 9px;box-shadow:0 12px 34px #000a}
+.player button{width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:#1b100a;font-size:1rem;cursor:pointer}
+.player .next{width:32px;height:32px;background:transparent;color:var(--cream);border:1px solid var(--line)}
+.player .t{font-size:.78rem;line-height:1.25}.player .t b{display:block;font-weight:600}.player .t span{color:var(--muted)}
+.player input{width:70px;accent-color:var(--gold)}
+footer{position:relative;z-index:1;padding:44px clamp(18px,6vw,90px) 110px;color:var(--muted);font-size:.86rem;border-top:1px solid #2c1d13}
+footer p{max-width:820px;margin-bottom:8px}
+@media(max-width:860px){.viewer{grid-template-columns:1fr}nav ul{display:none}.steam{display:none}.player .t span,.player input{display:none}}
+@media(prefers-reduced-motion:reduce){.steam,#beans{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="beans" aria-hidden="true"></canvas>
+<nav><a class="brand" href="#top">THE COFFEE COLLECTION</a>
+<ul><li><a href="#menu">Menu</a></li><li><a href="#viewer">3D viewer</a></li><li><a href="#guide">2D guide</a></li><li><a href="#gallery">3D renders</a></li></ul></nav>
+
+<header class="hero" id="top">
+  <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="copy">
+    <div class="eyebrow">Modeled in Blender &middot; Rendered in Cycles</div>
+    <h1>Nine coffees, <em>layer by layer.</em></h1>
+    <p>Espresso to iced latte, built as real 3D models with true espresso, steamed milk and foam layers. Explore the 2D guide, the cinematic 3D renders, or spin every cup yourself.</p>
+    <div class="cta"><a class="btn" href="#viewer">Spin the cups in 3D</a><button class="btn ghost" id="heroPlay">&#9834; Play caf&eacute; music</button></div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="head"><div class="eyebrow">The menu</div><h2>What goes in every cup</h2><p>Each card shows the real proportions used in the 3D model. Tap one to open it in the viewer.</p></div>
+  <div class="menu" id="cards"></div>
+</section>
+
+<section id="viewer" class="band">
+  <div class="head"><div class="eyebrow">Interactive</div><h2>Pick a coffee and spin it</h2><p>Drag to rotate, scroll or pinch to zoom. These are the same meshes exported straight from the Blender scene.</p></div>
+  <div class="viewer">
+    <model-viewer id="mv" src="models/cappuccino.glb" alt="3D model of a coffee" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" shadow-softness=".9" exposure="1.05" environment-image="neutral" camera-orbit="25deg 68deg auto" interaction-prompt="none"></model-viewer>
+    <div class="picker"><div class="chips" id="chips"></div><div class="info"><h3 id="iName"></h3><div class="ratio card-ratio" id="iRatio" style="color:var(--gold);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase"></div><p id="iDesc" style="margin-top:10px"></p><div class="legend" id="iLegend"></div></div></div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="head"><div class="eyebrow">2D render</div><h2>The Coffee Guide</h2><p>An orthographic render of the same models in clear glass, so every layer is visible and labeled.</p></div>
+  <div class="frame"><img src="renders/2d_coffee_guide.jpg" alt="2D infographic render: nine coffees in glass cups with labeled layers of espresso, steamed milk and foam" loading="lazy"></div>
+</section>
+
+<section id="gallery" class="band">
+  <div class="head"><div class="eyebrow">3D renders</div><h2>Warm light, wood and beans</h2><p>Cinematic Cycles renders with depth of field, steam and scattered coffee beans.</p></div>
+  <div class="gallery">
+    <figure><div class="frame"><img src="renders/3d_lineup.jpg" alt="3D render of all nine coffees lined up on a wooden table" loading="lazy"></div><figcaption>The full lineup</figcaption></figure>
+    <figure><div class="frame"><img src="renders/3d_hero.jpg" alt="Close-up 3D render of a cappuccino with latte art" loading="lazy"></div><figcaption>Cappuccino close-up</figcaption></figure>
+    <figure><div class="frame"><img src="renders/3d_flatlay.jpg" alt="Top-down 3D render showing latte art on each cup" loading="lazy"></div><figcaption>Flat lay from above</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  <p><strong style="color:var(--cream)">The Coffee Collection</strong> &mdash; 3D models, renders and site by Jaineil Rana. Built in Blender 5.3.</p>
+  <p>Music: &ldquo;Lobby Time&rdquo; and &ldquo;Bossa Antigua&rdquo; by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>). Licensed under Creative Commons: By Attribution 4.0 &mdash; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a></p>
+</footer>
+
+<div class="player" role="group" aria-label="Background music">
+  <button id="play" aria-label="Play music">&#9654;</button>
+  <div class="t"><b id="tName">Lobby Time</b><span>Kevin MacLeod &middot; CC BY 4.0</span></div>
+  <button class="next" id="next" aria-label="Next track">&#9197;</button>
+  <input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume">
+</div>
+<audio id="bgm" preload="none"></audio>
+
+<script>
+const C={esp:'#24110a',crema:'#a8682f',milk:'#cfa172',foam:'#f1e6d2',micro:'#b98250',choc:'#3a1a0c',water:'#5c2e12',cold:'#efe3cc',ice:'#cfe6f2'};
+const COFFEES=[
+ {id:'espresso',name:'Espresso',ratio:'Pure shot',desc:'A short, concentrated shot topped with golden crema. The base of everything else on the menu.',layers:[['Espresso',80,C.esp],['Crema',20,C.crema]]},
+ {id:'macchiato',name:'Macchiato',ratio:'Shot + a mark of foam',desc:'Espresso "marked" with a small dollop of milk foam. Strong, with just a soft edge.',layers:[['Espresso',72,C.esp],['Milk foam',28,C.foam]]},
+ {id:'cappuccino',name:'Cappuccino',ratio:'1 : 1 : 1',desc:'Equal thirds of espresso, steamed milk and thick milk foam, finished with a rosetta.',layers:[['Espresso',33,C.esp],['Steamed milk',33,C.milk],['Milk foam',34,C.foam]]},
+ {id:'flat-white',name:'Flat White',ratio:'Double shot + microfoam',desc:'More coffee, less foam. Silky microfoam milk poured over a double shot in a wide cup.',layers:[['Espresso',36,C.esp],['Microfoam milk',64,C.micro]]},
+ {id:'americano',name:'Americano',ratio:'1 : 2',desc:'Espresso lengthened with hot water for a lighter, longer cup that keeps its crema.',layers:[['Espresso',30,C.esp],['Hot water',63,C.water],['Crema',7,C.crema]]},
+ {id:'latte',name:'Latte',ratio:'Mostly steamed milk',desc:'A tall, mellow glass: one shot, plenty of steamed milk and a thin cap of foam.',layers:[['Espresso',20,C.esp],['Steamed milk',66,C.milk],['Milk foam',14,C.foam]]},
+ {id:'mocha',name:'Mocha',ratio:'Chocolate + espresso + milk',desc:'Chocolate at the bottom, espresso and steamed milk above, with a cocoa swirl on top.',layers:[['Chocolate',18,C.choc],['Espresso',24,C.esp],['Steamed milk',42,C.milk],['Milk foam',16,C.foam]]},
+ {id:'iced-latte',name:'Iced Latte',ratio:'Cold milk + espresso + ice',desc:'Cold milk and ice with espresso poured over the top so the layers stay visible.',layers:[['Cold milk',55,C.cold],['Espresso',33,C.esp],['Ice',12,C.ice]]},
+ {id:'moka-pot',name:'Moka Pot',ratio:'Stovetop brewer',desc:'The classic eight-sided stovetop pot. Steam pressure pushes water up through the grounds.',layers:[['Water chamber',40,'#9aa0a6'],['Filter basket',15,'#6d4a2f'],['Brewed coffee',45,C.esp]]}
+];
+const $=s=>document.querySelector(s);
+const legend=c=>c.layers.slice().reverse().map(l=>`<span><b style="background:${l[2]}"></b>${l[0]}</span>`).join('');
+$('#cards').innerHTML=COFFEES.map((c,i)=>`<article class="card" data-i="${i}" tabindex="0"><div class="cup" aria-hidden="true">${c.layers.map(l=>`<span style="height:${l[1]}%;background:${l[2]}"></span>`).join('')}</div><div><div class="ratio">${c.ratio}</div><h3>${c.name}</h3><div class="legend">${legend(c)}</div></div></article>`).join('');
+$('#chips').innerHTML=COFFEES.map((c,i)=>`<button class="chip" data-i="${i}">${c.name}</button>`).join('');
+function pick(i,scroll){const c=COFFEES[i];$('#mv').src=`models/${c.id}.glb`;$('#iName').textContent=c.name;$('#iRatio').textContent=c.ratio;$('#iDesc').textContent=c.desc;$('#iLegend').innerHTML=legend(c);
+ document.querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i));if(scroll)$('#viewer').scrollIntoView();}
+$('#chips').addEventListener('click',e=>{if(e.target.dataset.i)pick(+e.target.dataset.i)});
+$('#cards').addEventListener('click',e=>{const a=e.target.closest('.card');if(a)pick(+a.dataset.i,true)});
+$('#cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=e.target.closest('.card');if(a)pick(+a.dataset.i,true)}});
+pick(2);
+// music
+const TRACKS=[['Lobby Time','audio/lobby-time.mp3'],['Bossa Antigua','audio/bossa-antigua.mp3']];let ti=0;const au=$('#bgm');au.volume=.5;
+function load(){au.src=TRACKS[ti][1];$('#tName').textContent=TRACKS[ti][0]}
+function toggle(){if(!au.src)load();au.paused?au.play():au.pause()}
+au.addEventListener('play',()=>{$('#play').innerHTML='&#10074;&#10074;';$('#play').setAttribute('aria-label','Pause music');$('#heroPlay').innerHTML='&#10074;&#10074; Pause music'});
+au.addEventListener('pause',()=>{$('#play').innerHTML='&#9654;';$('#play').setAttribute('aria-label','Play music');$('#heroPlay').innerHTML='&#9834; Play caf&eacute; music'});
+au.addEventListener('ended',()=>{ti=(ti+1)%TRACKS.length;load();au.play()});
+$('#play').onclick=toggle;$('#heroPlay').onclick=toggle;
+$('#next').onclick=()=>{const was=!au.paused;ti=(ti+1)%TRACKS.length;load();if(was)au.play()};
+$('#vol').oninput=e=>au.volume=+e.target.value;
+// floating beans
+(()=>{const cv=$('#beans');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=cv.getContext('2d');let W,H,B=[];
+ const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+ for(let i=0;i<26;i++)B.push({x:Math.random()*W,y:Math.random()*H,r:5+Math.random()*7,a:Math.random()*6.3,v:.12+Math.random()*.3,s:(Math.random()-.5)*.006});
+ (function f(){x.clearRect(0,0,W,H);for(const b of B){b.y-=b.v;b.a+=b.s;if(b.y<-20){b.y=H+20;b.x=Math.random()*W}
+  x.save();x.translate(b.x,b.y);x.rotate(b.a);x.fillStyle='#3a2114';x.beginPath();x.ellipse(0,0,b.r,b.r*.66,0,0,6.3);x.fill();x.strokeStyle='#1a0e08';x.lineWidth=1.4;x.beginPath();x.moveTo(-b.r*.8,0);x.quadraticCurveTo(0,b.r*.3,b.r*.8,0);x.stroke();x.restore()}
+  requestAnimationFrame(f)})()})();
+</script>
+</body>
+</html>
