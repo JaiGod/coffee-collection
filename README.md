@@ -20,6 +20,10 @@ The `.blend` holds two scenes: **Cinematic3D** (wood table, beans, steam, warm l
 
 ![2D guide](renders/2d_coffee_guide.jpg)
 
+## Modeling notes
+
+Everything is built at real size (1 Blender unit = 10 cm): the espresso demitasse is 6.5 cm across, the cappuccino cup 9.5 cm, the latte glass 13 cm tall and the 3-cup moka pot 16 cm tall. Hot drinks get ear handles joined to the wall at two points, the iced latte is a plain tumbler, saucers have a well for the cup foot, and the moka pot has its eight-sided body, top-mounted grip, lid hinge and brass safety valve.
+
 ## Credits
 
 3D models, renders and website by Jaineil Rana.

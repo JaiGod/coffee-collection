@@ -23,8 +23,8 @@ nav .brand{font-family:Fraunces,serif;font-weight:800;font-size:1.15rem;letter-s
 nav ul{display:flex;gap:clamp(12px,2.5vw,30px);list-style:none;padding:0}
 nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
 nav ul a:hover{color:var(--gold)}
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 clamp(18px,6vw,90px) clamp(70px,12vh,130px);background:#0c0705 url(renders/3d_hero.jpg) center/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140c08e6 0%,#140c0899 38%,#140c0822 70%),linear-gradient(0deg,#140c08 0%,#140c0800 30%)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 clamp(18px,6vw,90px) clamp(70px,12vh,130px);background:#0c0705 url(renders/3d_lineup.jpg) 62% center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140c08f2 0%,#140c08b3 36%,#140c0826 68%),linear-gradient(0deg,#140c08 0%,#140c0800 32%)}
 .hero .copy{position:relative;z-index:2;max-width:620px}
 .eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .hero h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:800;margin:.25em 0 .2em}
@@ -34,7 +34,7 @@ nav ul a:hover{color:var(--gold)}
 .btn{font:600 .95rem Inter,sans-serif;padding:13px 22px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1b100a;cursor:pointer;text-decoration:none;transition:.25s}
 .btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #0008}
-.steam{position:absolute;z-index:1;bottom:42%;right:22%;width:160px;height:300px;pointer-events:none}
+.steam{position:absolute;z-index:1;bottom:46%;right:30%;width:160px;height:300px;pointer-events:none}
 .steam i{position:absolute;bottom:0;left:50%;width:46px;height:160px;border-radius:50%;background:radial-gradient(#fff5,#fff0 70%);filter:blur(14px);animation:rise 6s ease-in infinite;opacity:0}
 .steam i:nth-child(2){left:28%;animation-delay:2s}.steam i:nth-child(3){left:66%;animation-delay:4s}
 @keyframes rise{0%{transform:translateY(40px) scaleX(1);opacity:0}25%{opacity:.75}100%{transform:translateY(-230px) translateX(26px) scaleX(2.3);opacity:0}}
@@ -51,7 +51,8 @@ section{position:relative;z-index:1;padding:clamp(60px,10vh,120px) clamp(18px,6v
 .card .ratio{color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .card p{color:var(--muted);font-size:.88rem;margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:.72rem;color:var(--muted)}
-.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;box-shadow:0 0 0 1px #ffffff40}
+.cup.pot{clip-path:polygon(24% 0,76% 0,84% 6%,72% 44%,86% 100%,14% 100%,28% 44%,16% 6%);padding-top:0}
 .viewer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:stretch}
 model-viewer{width:100%;height:min(68vh,580px);background:radial-gradient(circle at 50% 35%,#4a2f1d,#170e09 72%);border-radius:22px;border:1px solid var(--line);--poster-color:transparent}
 .picker{display:flex;flex-direction:column;gap:14px}
@@ -72,7 +73,7 @@ model-viewer{width:100%;height:min(68vh,580px);background:radial-gradient(circle
 .player input{width:70px;accent-color:var(--gold)}
 footer{position:relative;z-index:1;padding:44px clamp(18px,6vw,90px) 110px;color:var(--muted);font-size:.86rem;border-top:1px solid #2c1d13}
 footer p{max-width:820px;margin-bottom:8px}
-@media(max-width:860px){.viewer{grid-template-columns:1fr}nav ul{display:none}.steam{display:none}.player .t span,.player input{display:none}}
+@media(max-width:860px){.hero::after{background:linear-gradient(0deg,#140c08 8%,#140c08cc 55%,#140c0855 100%)}.viewer{grid-template-columns:1fr}nav ul{display:none}.steam{display:none}.player .t span,.player input{display:none}}
 @media(prefers-reduced-motion:reduce){.steam,#beans{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -146,7 +147,7 @@ const COFFEES=[
 ];
 const $=s=>document.querySelector(s);
 const legend=c=>c.layers.slice().reverse().map(l=>`<span><b style="background:${l[2]}"></b>${l[0]}</span>`).join('');
-$('#cards').innerHTML=COFFEES.map((c,i)=>`<article class="card" data-i="${i}" tabindex="0"><div class="cup" aria-hidden="true">${c.layers.map(l=>`<span style="height:${l[1]}%;background:${l[2]}"></span>`).join('')}</div><div><div class="ratio">${c.ratio}</div><h3>${c.name}</h3><div class="legend">${legend(c)}</div></div></article>`).join('');
+$('#cards').innerHTML=COFFEES.map((c,i)=>`<article class="card" data-i="${i}" tabindex="0"><div class="cup${c.id==='moka-pot'?' pot':''}" aria-hidden="true">${c.layers.map(l=>`<span style="height:${l[1]}%;background:${l[2]}"></span>`).join('')}</div><div><div class="ratio">${c.ratio}</div><h3>${c.name}</h3><div class="legend">${legend(c)}</div></div></article>`).join('');
 $('#chips').innerHTML=COFFEES.map((c,i)=>`<button class="chip" data-i="${i}">${c.name}</button>`).join('');
 function pick(i,scroll){const c=COFFEES[i];$('#mv').src=`models/${c.id}.glb`;$('#iName').textContent=c.name;$('#iRatio').textContent=c.ratio;$('#iDesc').textContent=c.desc;$('#iLegend').innerHTML=legend(c);
  document.querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i));if(scroll)$('#viewer').scrollIntoView();}

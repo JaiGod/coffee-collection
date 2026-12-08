@@ -61,12 +61,12 @@ M = {
 wood = bpy.data.materials.new("WoodTable"); wood.use_nodes = True
 nt = wood.node_tree; b = nt.nodes["Principled BSDF"]
 tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
-mp.inputs["Scale"].default_value = (.05, 1.0, 1)
-wv = nt.nodes.new("ShaderNodeTexWave"); wv.bands_direction = 'Y'
-wv.inputs["Scale"].default_value = 5.0; wv.inputs["Distortion"].default_value = 4
-wv.inputs["Detail"].default_value = 6; wv.inputs["Detail Scale"].default_value = 2.5
+mp.inputs["Scale"].default_value = (.5, 16, 1)
+wv = nt.nodes.new("ShaderNodeTexNoise")
+wv.inputs["Scale"].default_value = 2.5; wv.inputs["Distortion"].default_value = .8
+wv.inputs["Detail"].default_value = 9
 cr = nt.nodes.new("ShaderNodeValToRGB")
-cr.color_ramp.elements[0].color = (.105,.048,.022,1); cr.color_ramp.elements[1].color = (.19,.09,.04,1)
+cr.color_ramp.elements[0].color = (.085,.038,.017,1); cr.color_ramp.elements[1].color = (.2,.095,.042,1); cr.color_ramp.elements[0].position = .3; cr.color_ramp.elements[1].position = .72
 nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], wv.inputs["Vector"])
 nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
 b.inputs["Roughness"].default_value = .42
@@ -88,17 +88,17 @@ u = sp.outputs["X"]; v = sp.outputs["Y"]
 a = mth('SUBTRACT', 1, mth('POWER', mth('SUBTRACT', mth('MULTIPLY', u, 2), 1), 2))
 bb = mth('MULTIPLY', mth('MULTIPLY', v, mth('SUBTRACT', 1, v)), 4)
 nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.4
-al = mth('MULTIPLY', mth('MULTIPLY', mth('MULTIPLY', a, bb), nz.outputs["Fac"]), .13)
+al = mth('MULTIPLY', mth('MULTIPLY', mth('MULTIPLY', a, bb), nz.outputs["Fac"]), .085)
 nt.links.new(al, b.inputs["Alpha"])
 M["steam"] = st
 
 bk = bpy.data.materials.new("BokehSoft"); bk.use_nodes = True
 nt = bk.node_tree; b = nt.nodes["Principled BSDF"]
 b.inputs["Base Color"].default_value = (0,0,0,1)
-b.inputs["Emission Color"].default_value = (1,.58,.22,1); b.inputs["Emission Strength"].default_value = 2.4
+b.inputs["Emission Color"].default_value = (1,.58,.22,1); b.inputs["Emission Strength"].default_value = 1.3
 uv = nt.nodes.new("ShaderNodeUVMap"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(uv.outputs["UV"], sp.inputs["Vector"])
 r2 = mth('ADD', mth('POWER', mth('SUBTRACT', mth('MULTIPLY', sp.outputs["X"], 2), 1), 2), mth('POWER', mth('SUBTRACT', mth('MULTIPLY', sp.outputs["Y"], 2), 1), 2))
-nt.links.new(mth('MAXIMUM', mth('MULTIPLY', mth('SUBTRACT', 1, r2), .5), 0), b.inputs["Alpha"])
+nt.links.new(mth('MULTIPLY', mth('POWER', mth('MAXIMUM', mth('SUBTRACT', 1, r2), 0), 2), .4), b.inputs["Alpha"])
 M["bokeh"] = bk
 
 # ---------- mesh helpers ----------
@@ -157,7 +157,7 @@ def text(name, body, loc, size, m, ax='CENTER'):
 def rosetta(n, top, rr):
     it = []
     for i in range(8):
-        t = i/7; s = 1 - .55*t; y = (-.55 + .9*t)*rr
+        t = i/7; s = .88 - .5*t; y = (-.55 + .9*t)*rr
         for sd in (-1, 1): it.append((sd*.2*rr*s, y, .3*rr*s, .05*rr, sd*math.radians(28)))
     for sd in (-1, 1): it.append((sd*.085*rr, .52*rr, .16*rr, .095*rr, sd*math.radians(52)))
     it.append((0, -.08*rr, .018*rr, .6*rr, 0))
@@ -269,7 +269,7 @@ def make_drink(d, loc, info=False, rotz=0):
 DRINKS = [
  dict(name="Espresso", note="Pure shot + crema", r0=.2, r1=.325, h=.55, glass=False, saucer=True, steam=True,
       layers=[("espresso","Espresso",.8),("crema","Crema",.2)]),
- dict(name="Macchiato", note="Espresso marked with foam", r0=.24, r1=.35, h=.68, saucer=True, dome=.1, margin=.14,
+ dict(name="Macchiato", note="Espresso marked with foam", r0=.24, r1=.35, h=.68, saucer=True, dome=.05, margin=.1,
       layers=[("espresso","Espresso",.72),("foam","Milk foam",.28)]),
  dict(name="Cappuccino", note="1 : 1 : 1", r0=.27, r1=.475, h=.65, saucer=True, spoon=True, art="rosetta", steam=True,
       layers=[("espresso","Espresso",.33),("milk","Steamed milk",.33),("foam","Milk foam",.34)]),
@@ -333,8 +333,8 @@ for i, (x, y, r) in enumerate(((0,0,.3),(.3,.12,1.1),(.12,-.28,2.0))):
     box("Chunk%d" % i, M["choc"], (x*.7, y*.7, .045), (.17,.14,.09), (0,0,r))
 P = None
 bk = empty("BokehLights", (0,0,0)); P = bk
-for i in range(36):
-    r = random.uniform(.5,1.5)
+for i in range(26):
+    r = random.uniform(.3,.95)
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
     f = bm.faces.new([bm.verts.new(q) for q in ((-1,0,-1),(1,0,-1),(1,0,1),(-1,0,1))])
     for lp, q in zip(f.loops, ((0,0),(1,0),(1,1),(0,1))): lp[uvl].uv = q
